@@ -6,6 +6,8 @@ Despite the relatively short duration of experiments, which typically last from 
 
 To address this, the aim is to develop a real-time fault detection system using supervised learning. However, this requires a labeled dataset. Since the XRD database under consideration is unlabeled, this study explores the feasibility of classifying it into distinct clusters using K-nearest neighbors (KNN) featurization. By applying unsupervised classification, the database can be effectively labeled by examining a single sample from each cluster.
 
+
+
 ## Methodology
 
 To efficiently analyze large XRD databases, the methodology is divided into four main components: Navigation, Classification, Visualization, and Classification-Tool.
@@ -51,13 +53,29 @@ The classification tool offers the following features through simple keyboard co
 - **Class Management**: Allows merging to and unmerging from selected classes, as well as creating, renaming, and deleting classes.
 - **Image Calibration**: Supports image calibration for enhanced accuracy.
 
-These modifications are dataframe-based, ensuring easy loading from file without actual data modification or displacement.
+These modifications are dataframe-based, ensuring easy loading from file without actual data modification or displacement. The concept is as follows:
+
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/8375ea4f-4517-4199-aade-e9e4999fdd1f" alt="Image 5" width="80%">
+</div>
+
+The program looks something like this: 
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/bffe1436-590c-447a-903d-2e9339dcdfae" alt="Image 5" width="80%">
+</div>
 
 ## Results
 
-Upon running a dataframe containing XRD files, all sized 2048x2048, is compiled. Subsequently, the classification script is executed multiple times, incorporating different methods, multithreading variations, and down-sampling variations.
+Upon running a dataframe containing XRD files, all sized 2048x2048, is compiled. Subsequently, the classification script is executed multiple times, incorporating different methods, multithreading variations, and down-sampling variations. The xrd classes can be summarized into four follows:
 
-Tables present the time-computation and classification accuracy across the entire database, respectively. A distance threshold is utilized for optimal feature extraction.
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f0dcd1c1-1407-4b88-a7ec-c4406475097b" alt="Image 1" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/cf1223cf-8214-489c-9ee0-2112bf52db26" alt="Image 2" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/8c7c5775-7bba-4999-b64a-12204cf8e24d" alt="Image 3" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/c19483f8-dc6f-46fa-9bdf-a0eafb2b1ccf" alt="Image 4" width="80%">
+</div>
+
+A distance threshold is utilized for optimal feature extraction.
 
 Given limited resources for consulting with scientists, a random sample of the dataframe is drawn to assess algorithm effectiveness.
 
@@ -70,8 +88,6 @@ Classification accuracy analysis involves manual pixel-clicking to display compa
 The effectiveness of multithreading in reducing computation time, albeit with increasing resource demands, is highlighted. Executing the algorithms on a machine with ample resources yielded the quickest computation time while maintaining reasonable CPU consumption. However, beyond this threshold, the environment becomes unresponsive. SIFT, known for its computational complexity, exhibited the longest computation time, reflecting findings in literature. Downsampling, while aiding in quicker computation, had minimal impact overall, with caution required to prevent loss of valuable features.
 
 The trade-off between downsampling and accuracy is illustrated, with downsampling striking a balance between mitigating bad pixels without significant loss of features. However, overall accuracies remained deficient, primarily due to false negatives. Calibrating the datasets significantly improved algorithm performance, as evidenced in the results.
-
-### Computational Expenses and Inefficiencies
 
 Executing the pipeline on a dataset proved computationally expensive and inefficient. Multithreading, while effective, required extensive computational resources and often led to unresponsiveness beyond a certain threshold. Moreover, processing large images containing bad pixels and complex patterns added to the computational burden. Manual pixel-clicking for classification also contributed to inefficiency, requiring substantial time and effort.
 
