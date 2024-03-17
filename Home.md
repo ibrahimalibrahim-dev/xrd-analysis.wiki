@@ -24,11 +24,20 @@ Unlike smaller datasets that can be uploaded to online platforms for analysis, l
 | Image Range               | XRD images can range between minima values of -14,327 to 0 and maxima values of 133 to 30,000.                      |
 | Environment               | Scripts are executed in a local environment due to the large size of the database and to enable core access.         |
 
+Since they are signed integers, the following is the same image at different brightness intensities:
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="50%">
+</div>
+
+The right images are capped at 255 whereas the left images loop over 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values.
 
 ### Classification
 
-As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images.
+As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images. This is before and after the algorithm is applied:
 
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/fe7148ad-a157-4125-aed9-ded1e0b5821f" alt="Image 5" width="50%">
+</div>
 
 
 ### Thread Optimization
@@ -38,6 +47,10 @@ Given the computational expense of comparing large databases, the script incorpo
 ### Visualization
 
 Visualization is crucial for understanding the dataset. Heatmap plots aid in visual inspection, with options for uniform sampling to maintain data integrity. Mouse-click retrieval facilitates image comparison and analysis.
+
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f23c96bf-5519-4d94-b197-d533e626b7fc" alt="Image 5" width="80%">
+</div>
 
 This methodology ensures efficient navigation, accurate classification, optimized thread usage, and insightful visualization of XRD datasets.
 
