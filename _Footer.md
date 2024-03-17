@@ -5,9 +5,7 @@
     <h3><strong>Ibrahim Al-Ibrahim</strong>     <a href="https://www.linkedin.com/in/iaai/">
       <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin" alt="LinkedIn" style="width: 100px;">
     </a></h3>
-    <p>Data Scientist at Outlier AI</p>
-    <p>Graduate Researcher at Columbia University</p>
-    <h6>March 17th, 2024</h6>
+    <p>Data Scientist at Outlier AI | Graduate Researcher at Columbia University</p>
 
   </div>
   <div style="padding: 10px;">
