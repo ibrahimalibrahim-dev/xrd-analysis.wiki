@@ -1,12 +1,20 @@
 ## Introduction
 
-X-Ray Diffraction (XRD) is a fundamental technique in crystallography, offering insights into material atomic structures by analyzing the interference patterns generated when X-rays interact with atoms [1]. Traditionally, scientists collect XRD data at synchrotron facilities like the one at Brookhaven National Lab.
+X-Ray Diffraction (XRD) is a fundamental technique in crystallography, offering insights into material atomic structures by analyzing the interference patterns generated when X-rays interact with atoms. See the following diagram of how the pattern is collected with a 2D detector:
 
-Despite the relatively short duration of experiments, which typically last from seconds to minutes, waiting for experiment completion before checking results is inefficient and resource-intensive.
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/fa8a9265-1ec9-4108-8739-dc813944817d" alt="Image 5" width="50%">
+</div>
+
+
+Traditionally, scientists collect XRD data at synchrotron facilities like the one at Brookhaven National Lab. Despite the relatively short duration of experiments, which typically last from seconds to minutes, waiting for experiment completion before checking results is inefficient and resource-intensive.
 
 To address this, the aim is to develop a real-time fault detection system using supervised learning. However, this requires a labeled dataset. Since the XRD database under consideration is unlabeled, this study explores the feasibility of classifying it into distinct clusters using K-nearest neighbors (KNN) featurization. By applying unsupervised classification, the database can be effectively labeled by examining a single sample from each cluster.
 
+This page only investigates the basic characteristics of the database. For an in-depth analysis, refer to 
 
+
+https://github.com/EngrIbrahimAdnan/xrd-analysis/wiki/XRD-Model-Training 
 
 ## Methodology
 
@@ -16,18 +24,33 @@ To efficiently analyze large XRD databases, the methodology is divided into four
 
 Unlike smaller datasets that can be uploaded to online platforms for analysis, large databases (>60 GB) necessitate local execution for performance enhancement. Navigation through the dataset involves filtering files based on specific parameters like format and readability. The script sequentially retrieves paths, verifying their suitability by checking for file format (TIF or TIFF), readability, and meaningfulness. The filtered paths are then stored in a dataframe along with default parameters, ensuring accessibility for subsequent analysis. Here is a table summarizing elemental database parameter: 
 
+<div align="center">
+
 | Parameter                 | Description                                                                                                         |
 |---------------------------|---------------------------------------------------------------------------------------------------------------------|
 | Size                      | The XRD database consists of over 3,000 TIF/TIFF signed files, totaling approximately 60 gigabytes.                 |
-| File Format               | TIF or TIFF format files.                                                                                           |
+| File Format               | Signed integer TIF or TIFF format files.                                                                                           |
 | Image Size                | All images in the database are of size 2048x2048 pixels.                                                             |
 | Image Range               | XRD images can range between minima values of -14,327 to 0 and maxima values of 133 to 30,000.                      |
 | Environment               | Scripts are executed in a local environment due to the large size of the database and to enable core access.         |
 
-Since they are signed integers, the following is the same image at different brightness intensities:
+</div>
+
+The following showcases a range of XRD patterns:
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/4d401500-651f-4922-b721-5a1e4cf669e7" alt="Image 5" width="50%">
+</div>
+
+
+
+Since they are signed integers, the following demonstrates the same image at different brightness intensities:
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="50%">
 </div>
+
+
+
+
 
 The right images are capped at 255 whereas the left images loop over 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values.
 
