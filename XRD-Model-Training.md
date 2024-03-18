@@ -1,3 +1,11 @@
+
+![Screenshot 2024-03-09 214056](https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f296b286-7cfb-45fe-96ba-1d468de0d311)
+
+![Screenshot 2024-02-19 144142](https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/2deac730-6fa1-4cdc-b3d7-36f52f797175)
+
+![image](https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/17692184-8a69-4978-9b85-9e798f42d891)
+
+
 ## SVM Image Classification with Preprocessing
 
 ### Overview
