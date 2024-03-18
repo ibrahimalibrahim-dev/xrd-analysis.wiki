@@ -1,3 +1,8 @@
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/92a9bab8-b69a-427b-8579-09f2c6d5a053" alt="Image 5" width="50%">
+</div>
+
+---
 ## Introduction
 
 X-Ray Diffraction (XRD) is a fundamental technique in crystallography, offering insights into material atomic structures by analyzing the interference patterns generated when X-rays interact with atoms. The following diagram demonstrates how the pattern is collected with a 2D detector:
