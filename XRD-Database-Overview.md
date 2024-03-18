@@ -72,7 +72,8 @@ This methodology ensures efficient navigation, accurate classification, optimize
 
 ## Classification Tool
 
-To address the limitations of existing labeling tools for XRD classification, a custom labeling script is developed. Current tools, both commercial and open-source, lack the necessary functionalities for XRD classification, necessitating the creation of a tailored solution.
+To address the limitations of existing labeling tools for XRD classification, a custom labeling script is developed. Current tools, both commercial and open-source, lack the necessary functionalities for XRD classification, necessitating the creation of a tailored solution. Dioptas, which is an open-source XRD package, is useful for pattern detection, but not for labeling. While other tools such as ROCK MAKER by formulatrix and DigitalMicrograph by GATAN provide that, they are commercial. Current image labeling packages like LabelImg and opencv’s
+annotation tool both lack in delivering the functionalities needed for XRD classification. Aside from the fact LabelImg not supporting TIF/TIFF format, the package deal with individual images as opposed to directories.
 
 The classification tool offers the following features through simple keyboard commands:
 
@@ -93,34 +94,55 @@ The program looks something like this:
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/bffe1436-590c-447a-903d-2e9339dcdfae" alt="Image 5" width="80%">
 </div>
 
+The command prompt also displays the history of commands in addition to other functionalities.
+
 ## Results
 
-Upon running a dataframe containing XRD files, all sized 2048x2048, is compiled. Subsequently, the classification script is executed multiple times, incorporating different methods, multithreading variations, and down-sampling variations. The xrd classes can be summarized into four follows:
+By running a setup script, 3,018 XRD files are stored in the dataframe. All images are of size of 2048x2048. With the dataframe compiled, the analysis is executed a total of 36 times with various configurations:
+
+- 3 methods
+- 4 multithreading variations
+- 3 down-sampling variations
+
+The compilation includes time-computation and classification accuracy across the entire database. The distance threshold is specified to be 0.85 for accurate "good matches" for XRD.
+
+Since consulting with scientists is a limited resource, the dataframe is randomly sampled to draw conclusions on whether the algorithm is meaningful. The dataframe is sampled to have an index for each 50.3 indices, resulting in a dataframe of 1200 samples out of 9,108,324 samples. The samples are equally distributed across α, β, and γ dataframes, each with 20 unique indices. This ensures each dataframe contains 20 indices compared against itself, maintaining roughly an equal number of classes in each dataframe for a weighted comparison.
+The classes are summarized into the following four: “spotty”, “Rings”, “Diffused”, and “Blank”:
 
 <div align="center">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f0dcd1c1-1407-4b88-a7ec-c4406475097b" alt="Image 1" width="80%">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/cf1223cf-8214-489c-9ee0-2112bf52db26" alt="Image 2" width="80%">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/8c7c5775-7bba-4999-b64a-12204cf8e24d" alt="Image 3" width="80%">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/c19483f8-dc6f-46fa-9bdf-a0eafb2b1ccf" alt="Image 4" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f0dcd1c1-1407-4b88-a7ec-c4406475097b" alt="Image 1" width="60%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/cf1223cf-8214-489c-9ee0-2112bf52db26" alt="Image 2" width="60%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/8c7c5775-7bba-4999-b64a-12204cf8e24d" alt="Image 3" width="60%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/c19483f8-dc6f-46fa-9bdf-a0eafb2b1ccf" alt="Image 4" width="60%">
 </div>
 
-A distance threshold is utilized for optimal feature extraction.
 
-Given limited resources for consulting with scientists, a random sample of the dataframe is drawn to assess algorithm effectiveness.
+For time computation analysis, the analysis ranged from 1 to 100 threads, with images downsampled in three phases: no downsample, downsampled by 5, and downsampled by 10.
 
-For time computation analysis, operations are conducted with thread variations ranging from 1 to 100 and three down-sampling phases.
+Regarding classification accuracy, all classes the database is classified into are displayed. Each pixel is clicked on manually to display the images compared. The measurement is binary-based, where 1 is given for each true positive or true negative, and 0 is given for each false positive and false negative. 
 
-Classification accuracy analysis involves manual pixel-clicking to display compared images, followed by binary-based measurement. Upon calibrating the dataframe, classification accuracy significantly improves.
+Upon calibrating the same 60 indices dataframe used, the same process is repeated, resulting in significant changes in classification accuracy.
 
-## Discussion
+- Multithreading effectiveness increases as thread count rises, with 50 threads yielding the quickest computation time on a machine with 16GB RAM and Intel Core i7-10750H CPU.
+- ORB and SURF methods yielded similar values, while SIFT took the longest due to its computational complexity.
+- Down sampling aided in quicker computation time, but its impact was minimal overall, and caution is advised as it affects algorithm accuracy.
+- Calibration of datasets significantly improved accuracy across classes, with enhancements ranging from 26.36% to 36.91% for the first three classes.
+- Disparities in accuracy are hypothesized to be a result of false detection due to grayscale overlap.
 
-The effectiveness of multithreading in reducing computation time, albeit with increasing resource demands, is highlighted. Executing the algorithms on a machine with ample resources yielded the quickest computation time while maintaining reasonable CPU consumption. However, beyond this threshold, the environment becomes unresponsive. SIFT, known for its computational complexity, exhibited the longest computation time, reflecting findings in literature. Downsampling, while aiding in quicker computation, had minimal impact overall, with caution required to prevent loss of valuable features.
+The following are tables of computation time, Algorithm efficiency, and the effects of manual calibration vs without, across all configurations:
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9b6741e3-39c1-4213-ba80-c4a219f8c820" alt="Image 4" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/8afa4ad1-2745-4f1d-b6d1-6230a540a598" alt="Image 4" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/6ea6f4a6-3d58-4cb7-8264-137591953d10" alt="Image 4" width="80%">
+</div>
 
-The trade-off between downsampling and accuracy is illustrated, with downsampling striking a balance between mitigating bad pixels without significant loss of features. However, overall accuracies remained deficient, primarily due to false negatives. Calibrating the datasets significantly improved algorithm performance, as evidenced in the results.
-
-Executing the pipeline on a dataset proved computationally expensive and inefficient. Multithreading, while effective, required extensive computational resources and often led to unresponsiveness beyond a certain threshold. Moreover, processing large images containing bad pixels and complex patterns added to the computational burden. Manual pixel-clicking for classification also contributed to inefficiency, requiring substantial time and effort.
 
 ## Conclusion
 
-This study investigates the feasibility of classifying an XRD database into distinct clusters. Despite achieving promising results post-calibration, the algorithm's impracticality due to computational expenses and inefficiencies poses significant challenges. Future research may explore alternative approaches and optimization strategies to address these limitations and improve classification accuracy. Additionally, subdivision of certain classes to enhance accuracy warrants further investigation.
+In conclusion, the analysis of XRD data exposes the challenges inherent in processing large datasets efficiently. The extensive computation times, despite employing multithreading techniques, indicate the need for optimization in algorithmic approaches. Additionally, the observed inaccuracies in classification point towards potential limitations in feature extraction and pattern recognition algorithms. 
 
+Furthermore, the discussion surrounding the impact of down-sampling on computation time and accuracy highlights the delicate balance required in preprocessing steps. While downsampling can expedite processing, it may lead to information loss and consequently affect classification performance. Upon investigating the results of it being applied towards the uncalibrated and calibrated versions of the data, the discussion concluded the results post the calibration to be more accurate.
+
+Another limitation is using threading to achieve parallelism. A better choice would be to use processes to achieve core dedication. As for classes, a better choice would be to subdivide certain classes to be more accurate, such as a class for diffused patterns that have white spots on.
+
+These insights underscore the importance of a nuanced understanding of the dataset and algorithmic methodologies. By acknowledging the trade-offs between computation time, accuracy, and resource utilization, researchers can develop more robust analytical frameworks. Moving forward, efforts should focus on refining algorithms and optimizing computational workflows to facilitate more efficient and reliable analysis of XRD data.
