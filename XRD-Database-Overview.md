@@ -1,3 +1,5 @@
+
+
 ## Introduction
 
 X-Ray Diffraction (XRD) is a fundamental technique in crystallography, offering insights into material atomic structures by analyzing the interference patterns generated when X-rays interact with atoms. The following diagram demonstrates how the pattern is collected with a 2D detector:
@@ -15,7 +17,7 @@ For an in-depth analysis, refer to [XRD-Model-Training](https://github.com/EngrI
 
 ## Methodology
 
-To efficiently analyze large XRD databases, the methodology is divided into four main components: Navigation, Classification, Visualization, and Classification-Tool.
+To efficiently analyze large XRD databases, the methodology is divided into four main components: Navigation, Algorithm, Visualization, and Classification-Tool.
 
 ### Navigation:
 
@@ -24,7 +26,7 @@ Unlike smaller datasets that can be uploaded to online platforms for analysis, l
 <div align="center">
 
 | Parameter                 | Description                                                                                                         |
-|---------------------------|---------------------------------------------------------------------------------------------------------------------|
+|---------------------------|-------------------------------------------------------------------------------------------------------------|
 | Size                      | The XRD database consists of over 3,000 TIF/TIFF signed files, totaling approximately 60 gigabytes.                 |
 | File Format               | Signed integer TIF or TIFF format files.                                                                                           |
 | Image Size                | All images in the database are of size 2048x2048 pixels.                                                             |
@@ -33,30 +35,26 @@ Unlike smaller datasets that can be uploaded to online platforms for analysis, l
 
 </div>
 
-The following showcases a range of XRD patterns:
+The following showcases a range of XRD patterns which we want to classify into classes through the unsupervised clustering algorithm:
+
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/4d401500-651f-4922-b721-5a1e4cf669e7" alt="Image 5" width="50%">
 </div>
 
 
-
-Since they are signed integers, the following demonstrates the same image at different brightness intensities:
+Given they are signed integer images (i.e., pixels values range between negative and positive numbers), the following demonstrates the same image at different brightness intensities:
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="50%">
 </div>
 
+The right images are capped at 255 whereas the left images loop around the 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values just for the sake of understanding the database.
 
+### Algorithm
 
-
-
-The right images are capped at 255 whereas the left images loop over 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values.
-
-### Classification
-
-As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images. This is before and after the algorithm is applied:
+As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images. This diagram summarizes how it works:
 
 <div align="center">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/fe7148ad-a157-4125-aed9-ded1e0b5821f" alt="Image 5" width="50%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/d7dcfca8-d90a-4d5b-88d6-d396bbd23408" alt="Image 5" width="90%">
 </div>
 
 
