@@ -103,7 +103,7 @@ These modifications are dataframe-based, ensuring easy loading from file without
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/8375ea4f-4517-4199-aade-e9e4999fdd1f" alt="Image 5" width="80%">
 </div>
 
-The program looks something like this: 
+The basic view of the interface is as follows: 
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/bffe1436-590c-447a-903d-2e9339dcdfae" alt="Image 5" width="80%">
 </div>
@@ -121,7 +121,8 @@ By running a setup script, 3,018 XRD files are stored in the dataframe. All imag
 The compilation includes time-computation and classification accuracy across the entire database. The distance threshold is specified to be 0.85 for accurate "good matches" for XRD.
 
 Since consulting with scientists is a limited resource, the dataframe is randomly sampled to draw conclusions on whether the algorithm is meaningful. The dataframe is sampled to have an index for each 50.3 indices, resulting in a dataframe of 1200 samples out of 9,108,324 samples. The samples are equally distributed across α, β, and γ dataframes, each with 20 unique indices. This ensures each dataframe contains 20 indices compared against itself, maintaining roughly an equal number of classes in each dataframe for a weighted comparison.
-The classes are summarized into the following four: “spotty”, “Rings”, “Diffused”, and “Blank”:
+
+The classes are summarized into the following four: “Single_crystal”, “Powdered_crystal”, “Amorphous_nanocrystalline”, and “other”:
 
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f0dcd1c1-1407-4b88-a7ec-c4406475097b" alt="Image 1" width="60%">
@@ -157,6 +158,6 @@ In conclusion, the analysis of XRD data exposes the challenges inherent in proce
 
 Furthermore, the discussion surrounding the impact of down-sampling on computation time and accuracy highlights the delicate balance required in preprocessing steps. While downsampling can expedite processing, it may lead to information loss and consequently affect classification performance. Upon investigating the results of it being applied towards the uncalibrated and calibrated versions of the data, the discussion concluded the results post the calibration to be more accurate.
 
-Another limitation is using threading to achieve parallelism. A better choice would be to use processes to achieve core dedication. As for classes, a better choice would be to subdivide certain classes to be more accurate, such as a class for diffused patterns that have white spots on.
+Another limitation is using threading to achieve parallelism. A better choice would be to use processes to achieve core dedication. 
 
 These insights underscore the importance of a nuanced understanding of the dataset and algorithmic methodologies. By acknowledging the trade-offs between computation time, accuracy, and resource utilization, researchers can develop more robust analytical frameworks. Moving forward, efforts should focus on refining algorithms and optimizing computational workflows to facilitate more efficient and reliable analysis of XRD data.
