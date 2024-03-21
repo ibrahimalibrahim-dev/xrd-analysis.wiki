@@ -1,6 +1,12 @@
+### Introduction
+
+This wiki is showcases a deeper analysis and overview of the database which will aid us in understanding even more. This script first analysis the database by preforming statistical analysis techniques. It should be noted that this is only in regards to the 500 images labeled. 
+
+First, it calculates the pixel distribution across each class for. In doing so, we can plot the the distribution using matplotlib. Following that, we perform a range of statistics on the database. It should be noted that for both of these analyses, we are observing the results between the interpolation 
+
 ### Pixel Value Distribution Across Database
 
-This analysis script is designed to analyze images by extracting and visualizing pixel value distributions across different classes. It preprocesses image data from a CSV file, applies interpolation when necessary, and calculates pixel value distributions for each class. Finally, it visualizes these distributions using Matplotlib.
+This analysis is designed to analyze images by extracting and visualizing pixel value distributions across different classes. It preprocesses image data from a CSV file, applies interpolation when necessary, and calculates pixel value distributions for each class. Finally, it visualizes these distributions using Matplotlib.
 
 ### Description
 
