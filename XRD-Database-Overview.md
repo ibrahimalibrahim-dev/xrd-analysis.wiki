@@ -83,8 +83,11 @@ This methodology ensures efficient navigation, accurate classification, optimize
 
 ### 4. Classification Tool
 
-To address the limitations of existing labeling tools for XRD classification, a custom labeling script is developed. Current tools, both commercial and open-source, lack the necessary functionalities for XRD classification, necessitating the creation of a tailored solution. Dioptas, which is an open-source XRD package, is useful for pattern detection, but not for labeling. While other tools such as ROCK MAKER by formulatrix and DigitalMicrograph by GATAN provide that, they are commercial. Current image labeling packages like LabelImg and opencv’s
-annotation tool both lack in delivering the functionalities needed for XRD classification. Aside from the fact LabelImg not supporting TIF/TIFF format, the package deal with individual images as opposed to directories.
+To address the limitations of existing labeling tools for XRD classification, a custom labeling script is developed. Current tools, both commercial and open-source, lack the necessary functionalities for XRD classification, necessitating the creation of a tailored solution. 
+
+[Dioptas](http://www.clemensprescher.com/programs/dioptas), which is an open-source XRD package, is useful for pattern detection, but not for labeling. While other tools such as ROCK MAKER by formulatrix and DigitalMicrograph by GATAN provide that, they are commercial. 
+
+Current image labeling packages like [LabelImg](https://pypi.org/project/labelImg/) and [opencv’s annotation](https://docs.opencv.org/4.x/dc/d88/tutorial_traincascade.html) tool both lack in delivering the functionalities needed for XRD classification. Aside from the fact LabelImg not supporting TIF/TIFF format, the package deal with individual images as opposed to directories.
 
 The classification tool offers the following features through simple keyboard commands:
 
