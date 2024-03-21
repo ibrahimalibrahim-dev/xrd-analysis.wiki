@@ -24,7 +24,7 @@ To efficiently analyze large XRD databases, the methodology is divided into four
 
 ### 1. Navigation:
 
-Unlike smaller datasets that can be uploaded to online platforms for analysis, large databases (>60 GB) necessitate local execution for performance enhancement. Navigation through the dataset involves filtering files based on specific parameters like format and readability. The script sequentially retrieves paths, verifying their suitability by checking for file format (TIF or TIFF), readability, and meaningfulness. The filtered paths are then stored in a dataframe along with default parameters, ensuring accessibility for subsequent analysis. Here is a table summarizing elemental database parameter: 
+Unlike smaller datasets that can be uploaded to online platforms for analysis, large databases (>40 GB) necessitate local execution for performance enhancement. Navigation through the dataset involves filtering files based on specific parameters like format and readability. The script sequentially retrieves paths, verifying their suitability by checking for file format (TIF or TIFF), readability, and meaningfulness. The filtered paths are then stored in a dataframe along with default parameters, ensuring accessibility for subsequent analysis. Here is a table summarizing elemental database parameter: 
 
 <div align="center">
 
@@ -38,7 +38,7 @@ Unlike smaller datasets that can be uploaded to online platforms for analysis, l
 
 </div>
 
-The following showcases a range of XRD patterns which we want to classify into classes through the unsupervised clustering algorithm:
+The following showcases what XRD patterns look like:
 
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/4d401500-651f-4922-b721-5a1e4cf669e7" alt="Image 5" width="50%">
