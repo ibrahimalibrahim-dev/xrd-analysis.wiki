@@ -30,7 +30,7 @@ Unlike smaller datasets that can be uploaded to online platforms for analysis, l
 
 | Parameter                 | Description                                                                                                         |
 |---------------------------|-------------------------------------------------------------------------------------------------------------|
-| Size                      | The XRD database consists of over 3,000 TIF/TIFF signed files, totaling approximately 60 gigabytes.                 |
+| Size                      | The XRD database consists of 3,018 TIF/TIFF signed files, totaling approximately 60 gigabytes.                 |
 | File Format               | Signed integer TIF or TIFF format files.                                                                                           |
 | Image Size                | All images in the database are of size 2048x2048 pixels.                                                             |
 | Image Range               | XRD images can range between minima values of -14,327 to 0 and maxima values of 133 to 30,000.                      |
