@@ -22,7 +22,7 @@ For an in-depth analysis, refer to [XRD-Model-Training](https://github.com/EngrI
 
 To efficiently analyze large XRD databases, the methodology is divided into four main components: Navigation, Algorithm, Visualization, and Classification-Tool.
 
-### Navigation:
+### 1. Navigation:
 
 Unlike smaller datasets that can be uploaded to online platforms for analysis, large databases (>60 GB) necessitate local execution for performance enhancement. Navigation through the dataset involves filtering files based on specific parameters like format and readability. The script sequentially retrieves paths, verifying their suitability by checking for file format (TIF or TIFF), readability, and meaningfulness. The filtered paths are then stored in a dataframe along with default parameters, ensuring accessibility for subsequent analysis. Here is a table summarizing elemental database parameter: 
 
@@ -52,20 +52,19 @@ Given they are signed integer images (i.e., pixels values range between negative
 
 The right images are capped at 255 whereas the left images loop around the 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values just for the sake of understanding the database.
 
-### Algorithm
+### 2. Algorithm
 
-As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images. This diagram summarizes how it works:
+As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images. This diagram summarizes how it works for the first image m:
 
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/d7dcfca8-d90a-4d5b-88d6-d396bbd23408" alt="Image 5" width="90%">
 </div>
 
-
-### Thread Optimization
+It should be noted that the same is done with Image i so that the similarity percentage mean is taken.
 
 Given the computational expense of comparing large databases, the script incorporates thread optimization to enhance performance. An expression generator initiates threads to compute similarities between images concurrently, ensuring deadlock-free execution. Race conditions are addressed to prevent data corruption, with paths inserted for verification. Thread pooling is not feasible due to the nature of thread management in this scenario.
 
-### Visualization
+### 3. Visualization
 
 Visualization is crucial for understanding the dataset. Heatmap plots aid in visual inspection, with options for uniform sampling to maintain data integrity. Mouse-click retrieval facilitates image comparison and analysis.
 
@@ -75,7 +74,7 @@ Visualization is crucial for understanding the dataset. Heatmap plots aid in vis
 
 This methodology ensures efficient navigation, accurate classification, optimized thread usage, and insightful visualization of XRD datasets.
 
-## Classification Tool
+### 4. Classification Tool
 
 To address the limitations of existing labeling tools for XRD classification, a custom labeling script is developed. Current tools, both commercial and open-source, lack the necessary functionalities for XRD classification, necessitating the creation of a tailored solution. Dioptas, which is an open-source XRD package, is useful for pattern detection, but not for labeling. While other tools such as ROCK MAKER by formulatrix and DigitalMicrograph by GATAN provide that, they are commercial. Current image labeling packages like LabelImg and opencv’s
 annotation tool both lack in delivering the functionalities needed for XRD classification. Aside from the fact LabelImg not supporting TIF/TIFF format, the package deal with individual images as opposed to directories.
