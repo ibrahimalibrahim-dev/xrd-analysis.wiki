@@ -18,7 +18,7 @@ Following the pixel distribution analysis, a range of statistical tests are cond
 
 Each of these categories is thoroughly examined to provide a detailed understanding of their characteristics and implications.
 
-### Preprocessing
+## Preprocessing
 
 In the context of image processing, the Raw Signed Integer format entails minimal manipulation, preserving the original data integrity. Conversely, manual correction involves the utilization of a classification tool, as highlighted in the preceding page. This tool allows for the adjustment of brightness and contrast, with the resultant values stored in a dataframe. Such manual intervention ensures that pixel values conform to the 8-bit range, effectively mitigating issues associated with negative values.
 
