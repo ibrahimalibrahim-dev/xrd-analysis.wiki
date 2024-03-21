@@ -49,7 +49,7 @@ However, unlike standard 8-bit grayscale images (i.e., ranging from 0 to 255), X
 
 Given they are signed integer images, the following demonstrates the same image at different brightness intensities:
 <div align="center">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="50%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="80%">
 </div>
 
 The right images are capped at 255 whereas the left images loop around the 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values just for the sake of understanding the database.
