@@ -1,8 +1,33 @@
-### Introduction
+## Introduction
 
-This wiki is showcases a deeper analysis and overview of the database which will aid us in understanding even more. This script first analysis the database by preforming statistical analysis techniques. It should be noted that this is only in regards to the 500 images labeled. 
+This wiki provides a comprehensive analysis and overview of the database, offering insights that facilitate a deeper understanding. It is important to emphasize that the analysis presented herein pertains solely to the 500 labeled images.
 
-First, it calculates the pixel distribution across each class for. In doing so, we can plot the the distribution using matplotlib. Following that, we perform a range of statistics on the database. It should be noted that for both of these analyses, we are observing the results between the interpolation 
+**Pixel Distribution Analysis:**
+
+The initial section of the analysis focuses on calculating the pixel distribution across each class within the specified range. Utilizing this data, visual representations are generated using Matplotlib to identify any discernible patterns.
+
+**Statistical Analysis:**
+
+Following the pixel distribution analysis, a range of statistical tests are conducted on the database. It's essential to note that both analyses consider the results obtained with the interpolation flag enabled and disabled.
+
+**Comparative Categories:**
+
+1. Raw Signed Integer Format
+2. Manual Correction
+3. Natural Logarithm
+
+Each of these categories is thoroughly examined to provide a detailed understanding of their characteristics and implications.
+
+### Preprocessing
+While The Raw signed integer format of images would entail no manipulation is done, manual correction is achieved with classification tool hgihlighted in the previous page, where the brightness and contrast is controlled and stored in dataframe. This ultatemly ensures that the values fall in the 8-bit range, where negative values would no longer be an issue.
+
+As for applying Natural lograithm, this is a technique Pyfai, a package for X-ray Diffraction, utlitzes to correct the image for visualization. This orchestrates the application of natural logarithm to signed integer images and initiates interpolation for all negative and zero values. This action is necessitated as these values yield NaN and -inf outcomes. By using functions which were extracted from pyfai's source code ([found here](https://github.com/silx-kit/pyFAI/blob/a85733f318acf6c5b917a89cc2add0be3ced1dd0/sandbox/Profile.ipynb#L99)), we are able to import files without having to calibrate them manually. This is before and after interpolation:
+   
+<div align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/17692184-8a69-4978-9b85-9e798f42d891" alt="Image 5" width="50%">
+</div>
+
+
 
 ### Pixel Value Distribution Across Database
 
@@ -18,9 +43,7 @@ This analysis is designed to analyze images by extracting and visualizing pixel 
 
 - `INTERPOLATION_FLAG`: Set to `True` to apply interpolation for NaN and infinite values in images. Default is `True` as follows:
 
-<div align="center">
-  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/17692184-8a69-4978-9b85-9e798f42d891" alt="Image 5" width="50%">
-</div>
+
 
 
 - `max`: Maximum number of samples to process per class.
