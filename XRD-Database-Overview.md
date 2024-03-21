@@ -44,19 +44,24 @@ The following showcases what XRD patterns look like:
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/4d401500-651f-4922-b721-5a1e4cf669e7" alt="Image 5" width="80%">
 </div>
 
-
 However, unlike standard 8-bit grayscale images (i.e., ranging from 0 to 255), XRD images are signed integer images in this case, ranging between minima values of -14,327 to 0 and maxima values of 133 to 30,000 across the database, depending on the 2D-detector used. As this phenomenon has not been covered in literature, it would be careless to shift the range to zero, followed by blind 8-bit image normalization, given the presence of bad pixels. In fact, this is prone to introduce bias towards images without any bad pixels.
 
-Given they are signed integer images, the following demonstrates the same image at different brightness intensities:
+
+Consequently, algorithms may fail in computing images of such magnitude. For that reason, given the resolutions supersede 8-bit, it can be useful to wrap, as opposed to clip, values higher than 255 and below 0 around the 8-bit range. Although this may still introduce bias, at least algorithms can be used to extract meaningful features from as shown here
+
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="50%">
 </div>
 
-The right images are capped at 255 whereas the left images loop around the 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit loop to contain all values just for the sake of understanding the database.
+The right images are capped at 255  where larger values are brought down to 255 and vice versa for values lower than 0. In contrast, the left images loop around the 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit wrap to contain all values just for the sake of understanding the database.
 
 ### 2. Algorithm
 
-As the XRD database lacks labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. Key points and descriptors are extracted from images and stored in the dataframe. Notably, XRD images often have a wider intensity range than standard grayscale images, necessitating careful handling to avoid bias. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across images. This diagram summarizes how it works for the first image m:
+As the XRD database lacks sufficient labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. 
+
+Key points and descriptors are extracted from images and stored in the dataframe. Best matches between images are found using K-nearest neighbors (KNN) matcher, with thresholds for good matches normalized across each combination of image pairs. Although other algorithms might be sufficient, this is only done to understand the database. 
+
+This diagram summarizes how it works for the first image m:
 
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/d7dcfca8-d90a-4d5b-88d6-d396bbd23408" alt="Image 5" width="90%">
