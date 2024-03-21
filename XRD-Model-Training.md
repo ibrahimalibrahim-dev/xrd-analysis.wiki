@@ -30,7 +30,8 @@ In contrast, the application of the Natural Logarithm represents a technique emp
 
 Despite its efficacy, it's worth noting that this automatic preprocessing method, while not achieving the precision of supervised techniques, offers valuable insights into image calibration.
 
-### Pixel Value Distribution Across Database
+
+## Pixel Value Distribution Across Database
 
 This analysis is designed to analyze images by extracting and visualizing pixel value distributions across different classes. It preprocesses image data from a CSV file, applies interpolation when necessary, and calculates pixel value distributions for each class. Finally, it visualizes these distributions using Matplotlib.
 
@@ -39,15 +40,6 @@ This analysis is designed to analyze images by extracting and visualizing pixel 
 - **Loading Data**: The script loads image data from a CSV file and preprocesses it. Interpolation is applied only when the `INTERPOLATION_FLAG` is set to `True`, handling NaN and infinite values.
 - **Processing**: It iterates over each class, calculating pixel value distributions for a limited number of samples and aggregating the statistics.
 - **Visualization**: Finally, it visualizes the pixel value distribution across classes using Matplotlib.
-
-### Parameters
-
-- `INTERPOLATION_FLAG`: Set to `True` to apply interpolation for NaN and infinite values in images. Default is `True` as follows:
-
-
-
-
-- `max`: Maximum number of samples to process per class.
 
 ### Output
 
