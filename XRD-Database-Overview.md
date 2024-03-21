@@ -45,7 +45,9 @@ The following showcases what XRD patterns look like:
 </div>
 
 
-Given they are signed integer images (i.e., pixels values range between negative and positive numbers), the following demonstrates the same image at different brightness intensities:
+However, unlike standard 8-bit grayscale images (i.e., ranging from 0 to 255), XRD images are signed integer images in this case, ranging between minima values of -14,327 to 0 and maxima values of 133 to 30,000 across the database, depending on the 2D-detector used. As this phenomenon has not been covered in literature, it would be careless to shift the range to zero, followed by blind 8-bit image normalization, given the presence of bad pixels. In fact, this is prone to introduce bias towards images without any bad pixels.
+
+Given they are signed integer images, the following demonstrates the same image at different brightness intensities:
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/9a6edba4-1a78-4776-850e-93d430f0fdc0" alt="Image 5" width="50%">
 </div>
