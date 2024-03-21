@@ -13,7 +13,7 @@ X-Ray Diffraction (XRD) is a fundamental technique in crystallography, offering 
 
 Traditionally, scientists collect XRD data at synchrotron facilities like the one at Brookhaven National Lab. Despite the relatively short duration of experiments, which typically last from seconds to minutes, waiting for experiment completion before checking results is inefficient and resource-intensive.
 
-To address this, the aim is to develop a real-time fault detection system using supervised learning. However, this requires a labeled dataset. Since the XRD database under consideration is unlabeled, this study explores the feasibility of classifying it into distinct clusters using K-nearest neighbors (KNN) featurization. By applying unsupervised classification, the database can be effectively labeled by examining a single sample from each cluster.
+To address this, the aim is to develop a real-time fault detection system using supervised learning. However, this requires a labeled dataset. Since the XRD database under consideration is mostly unlabeled, this study explores the feasibility of classifying it into distinct clusters using K-nearest neighbors (KNN) featurization technique. In applying it, the database can be effectively labeled by examining a single sample from each cluster.
 
 For an in-depth analysis, refer to [XRD-Model-Training](https://github.com/EngrIbrahimAdnan/xrd-analysis/wiki/XRD-Model-Training)
 
