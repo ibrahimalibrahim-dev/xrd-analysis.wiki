@@ -19,15 +19,16 @@ Following the pixel distribution analysis, a range of statistical tests are cond
 Each of these categories is thoroughly examined to provide a detailed understanding of their characteristics and implications.
 
 ### Preprocessing
-While The Raw signed integer format of images would entail no manipulation is done, manual correction is achieved with classification tool hgihlighted in the previous page, where the brightness and contrast is controlled and stored in dataframe. This ultatemly ensures that the values fall in the 8-bit range, where negative values would no longer be an issue.
 
-As for applying Natural lograithm, this is a technique Pyfai, a package for X-ray Diffraction, utlitzes to correct the image for visualization. This orchestrates the application of natural logarithm to signed integer images and initiates interpolation for all negative and zero values. This action is necessitated as these values yield NaN and -inf outcomes. By using functions which were extracted from pyfai's source code ([found here](https://github.com/silx-kit/pyFAI/blob/a85733f318acf6c5b917a89cc2add0be3ced1dd0/sandbox/Profile.ipynb#L99)), we are able to import files without having to calibrate them manually. This is before and after interpolation:
+In the context of image processing, the Raw Signed Integer format entails minimal manipulation, preserving the original data integrity. Conversely, manual correction involves the utilization of a classification tool, as highlighted in the preceding page. This tool allows for the adjustment of brightness and contrast, with the resultant values stored in a dataframe. Such manual intervention ensures that pixel values conform to the 8-bit range, effectively mitigating issues associated with negative values.
+
+In contrast, the application of the Natural Logarithm represents a technique employed by Pyfai, a package designed for X-ray Diffraction analysis ([found here](https://github.com/silx-kit/pyFAI/blob/a85733f318acf6c5b917a89cc2add0be3ced1dd0/sandbox/Profile.ipynb#L99)). This method serves to correct image visualization by applying natural logarithms to signed integer images. Notably, it initiates interpolation for all negative and zero values, a necessary step to circumvent the generation of NaN and -inf outcomes. This procedure streamlines the importation of files by obviating the need for manual calibration. The incorporation of functions extracted from Pyfai's source code facilitates seamless image processing. Here the image before and after interpolation mask:
    
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/17692184-8a69-4978-9b85-9e798f42d891" alt="Image 5" width="50%">
 </div>
 
-
+Despite its efficacy, it's worth noting that this automatic preprocessing method, while not achieving the precision of supervised techniques, offers valuable insights into image calibration.
 
 ### Pixel Value Distribution Across Database
 
