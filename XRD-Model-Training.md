@@ -65,7 +65,8 @@ In terms of manual calibration, the observed patterns exhibit distinct and disce
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/07c34686-acbf-4903-a0a9-d0adcfe04e7a" alt="Image 5" width="80%">
 </div>
 
----
+## Pixel Statistics Across Database
+
 Comparing the statistics between the analyses with interpolation flag set to False and True, we can make the following deductions:
 
 1. **Mean Intensity**:
@@ -91,10 +92,7 @@ Comparing the statistics between the analyses with interpolation flag set to Fal
 
 Overall, the most meaningful statistical parameters between the two analyses are mean intensity, standard deviation, minimum and maximum intensity, interquartile range, skewness, and kurtosis. These parameters indicate significant changes in the distribution and variability of intensity values when interpolation is enabled compared to when it's disabled.
 
-
----
-
-The following showcases model accuracy results
+## Gaussian Naive Bayes
 
 ### Justification of Architecture and Parameters of 
 
