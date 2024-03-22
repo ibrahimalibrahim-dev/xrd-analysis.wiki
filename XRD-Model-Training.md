@@ -52,34 +52,32 @@ The script generates a plot showing the pixel value distribution across classes.
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/07c34686-acbf-4903-a0a9-d0adcfe04e7a" alt="Image 5" width="80%">
 </div>
 
-
 ---
-
-
-Certainly, here's a more concise version:
+Comparing the statistics between the analyses with interpolation flag set to False and True, we can make the following deductions:
 
 1. **Mean Intensity**:
-   - Ranges from 196.91 to 2917.09.
+   - There is a noticeable decrease in mean intensity values for all classes when interpolation is enabled. This suggests that interpolation tends to reduce the overall intensity values.
 
 2. **Standard Deviation**:
-   - Varied widely, from 229.94 to 46855.09.
+   - Standard deviation values also decrease for all classes when interpolation is enabled. This indicates a reduction in variability of intensity values within each class when interpolation is applied.
 
-3. **Skewness and Kurtosis**:
-   - Showed diverse distributions.
+3. **Minimum and Maximum Intensity**:
+   - There are differences in the minimum and maximum intensity values between the two analyses for certain classes. Interpolation might affect the extreme values, resulting in changes in the overall range of intensity values.
 
-4. **Entropy**:
-   - Ranged between 0.36 and 2.46.
+4. **Interquartile Range (IQR)**:
+   - The IQR values generally decrease when interpolation is enabled, implying a reduction in the spread of the middle 50% of data within each class.
 
-5. **Contrast**:
-   - Ranged from -8.85 to 1.13.
+5. **Skewness and Kurtosis**:
+   - Skewness and kurtosis values show variations between the two analyses. Interpolation can influence the shape of the intensity distribution, leading to changes in skewness and kurtosis.
 
-6. **Median and Quartiles**:
-   - Indicated varying central tendencies and spread.
+6. **Entropy and Contrast**:
+   - Entropy values show slight variations, while contrast values remain unchanged between the two analyses.
 
 7. **Sample Count**:
-   - Varies; important for result reliability.
+   - Sample count remains the same across both analyses for all classes.
 
-In summary, the analysis reveals diverse characteristics in intensity distributions across the dataset, warranting further investigation for comprehensive understanding.
+Overall, the most meaningful statistical parameters between the two analyses are mean intensity, standard deviation, minimum and maximum intensity, interquartile range, skewness, and kurtosis. These parameters indicate significant changes in the distribution and variability of intensity values when interpolation is enabled compared to when it's disabled.
+
 
 ---
 
