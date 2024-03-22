@@ -137,7 +137,7 @@ Each configuration was tested on a dataset consisting of 500 images, with classi
 
 Given the simplicity of the pipeline and the lightweight nature of Gaussian Naive Bayes, this script can serve as a good starting point for initial experimentation with image classification tasks using 3000 images. However, for tasks requiring more complex feature extraction and modeling, especially where spatial relationships are crucial, more advanced techniques like deep learning with CNNs would be recommended.
 
-## CNN model
+## CNN
 
 ### Justification for CNN Architecture
 
@@ -179,7 +179,7 @@ Based on the accuracy and classification reports of three different runs of the 
 - The "Single_crystal" and "other" classes consistently perform poorly across all runs, indicating potential issues with the training data or the model's ability to generalize to these classes.
 
 
-## Decision Tree Model
+## Decision Tree
 
 **Justification of Architecture and Parameters:**
 
@@ -226,7 +226,7 @@ Each configuration was tested on a dataset consisting of 500 images, with classi
 
 This script offers a straightforward approach to image classification using decision trees. While decision trees are capable of capturing complex relationships, they may not be the most suitable choice for image classification tasks, especially with high-dimensional data like images. However, for smaller datasets like 3000 images, decision trees can serve as a reasonable starting point for experimentation and initial model exploration. To improve performance, incorporating techniques such as data augmentation and utilizing more advanced models like CNNs could be beneficial.
 
-## DNN Model
+## DNN
 
 **Justification of Architecture and Parameters:**
 
@@ -264,9 +264,7 @@ This script offers a straightforward approach to image classification using deci
 
 This script presents a powerful approach to image classification using deep neural networks. While deep neural networks have the potential to achieve high accuracy, especially on image data, caution must be exercised due to the limited size of the dataset (3000 images). To mitigate overfitting, techniques such as data augmentation, regularization, and transfer learning could be explored. Additionally, experimenting with different architectures and hyperparameters may help optimize the model's performance.
 
-
-
----
+## KNN
 
 **Justification of Architecture and Parameters:**
 
@@ -294,10 +292,6 @@ This script presents a powerful approach to image classification using deep neur
   - It can be computationally expensive during inference, especially for high-dimensional data like images.
   - KNN might not capture complex patterns in the data as effectively as other algorithms like deep neural networks.
 
-**Conclusion:**
-
-This script offers a straightforward approach to image classification using the KNN algorithm. While KNN is simple and easy to implement, its performance might be limited compared to more complex algorithms, especially on high-dimensional data like images. Nonetheless, for initial experimentation and quick evaluation on a small dataset of 3000 images, KNN can serve as a reasonable baseline model. For improved performance, exploring other algorithms such as deep neural networks or ensemble methods could be considered.
-
 **Overall Observations classification:**
 
 - The "Single_crystal" class consistently performs well across all configurations, indicating it's easily distinguishable.
@@ -308,10 +302,12 @@ This script offers a straightforward approach to image classification using the 
 
 The choice of preprocessing techniques significantly influences the performance of the KNN model for image classification. While downsampling is effective in reducing computational complexity, contrast correction appears to enhance classification accuracy, particularly for classes with varying contrast levels. Interpolation, on the other hand, doesn't seem to provide substantial benefits in this context. Overall, the model demonstrates satisfactory performance in classifying images across different configurations, highlighting the importance of preprocessing in image classification tasks.
 
+**Conclusion:**
 
----
+This script offers a straightforward approach to image classification using the KNN algorithm. While KNN is simple and easy to implement, its performance might be limited compared to more complex algorithms, especially on high-dimensional data like images. Nonetheless, for initial experimentation and quick evaluation on a small dataset of 3000 images, KNN can serve as a reasonable baseline model. For improved performance, exploring other algorithms such as deep neural networks or ensemble methods could be considered.
 
- **Logistic Regression:**
+## Logistic Regression
+ **Classifier:**
   - Logistic regression is a simple yet effective algorithm for binary and multi-class classification tasks.
   - It models the probability of each class using a logistic function, making it interpretable and computationally efficient.
   - Regularization is implicitly applied to prevent overfitting.
@@ -335,10 +331,6 @@ The choice of preprocessing techniques significantly influences the performance 
   - It assumes that the decision boundary between classes is linear, which might not be the case for certain image classification problems.
   - The model's performance heavily relies on the quality of input features, and it may not fully leverage the potential of high-dimensional image data.
 
-**Conclusion:**
-
-This script offers a straightforward approach to image classification using logistic regression. While logistic regression is simple and interpretable, its performance might be limited compared to more complex algorithms, especially on high-dimensional data like images. Nonetheless, for initial experimentation and quick evaluation on a small dataset of 3000 images, logistic regression can serve as a reasonable baseline model. For improved performance, exploring other algorithms such as deep neural networks or ensemble methods could be considered.
-
 **Classification:**
 
 This analysis evaluates the performance of Logistic Regression for image classification based on different preprocessing configurations. The dataset consists of 500 images distributed across various classes.
@@ -349,8 +341,12 @@ Three different configurations are explored: one with downsampling, another with
 - Downsampling alone or with contrast correction achieves the highest accuracy, indicating their importance in preprocessing.
 - Interpolation shows mixed results, suggesting that it may not be suitable for all image classification tasks.
 
----
+**Conclusion:**
 
+This script offers a straightforward approach to image classification using logistic regression. While logistic regression is simple and interpretable, its performance might be limited compared to more complex algorithms, especially on high-dimensional data like images. Nonetheless, for initial experimentation and quick evaluation on a small dataset of 3000 images, logistic regression can serve as a reasonable baseline model. For improved performance, exploring other algorithms such as deep neural networks or ensemble methods could be considered.
+
+
+## Long Short-Term Memory (LSTM)
 - **LSTM:**
   - LSTMs are well-suited for sequential data like time series or sequences of data, making them a potential choice for processing sequences of image data.
   - The single LSTM layer captures temporal dependencies in the sequence of image data.
@@ -371,10 +367,6 @@ Three different configurations are explored: one with downsampling, another with
   - LSTMs might be computationally expensive, especially for large datasets, and may require significant computational resources for training.
   - Training an LSTM from scratch on a small dataset like 3000 images may lead to overfitting, especially with complex architectures.
 
-**Conclusion:**
-
-The LSTM-based approach offers a unique way to model temporal dependencies in sequences of images. While LSTM models can potentially capture patterns in sequences, their effectiveness depends on factors such as dataset size, sequence length, and complexity of temporal dependencies. For a small dataset like 3000 images, using an LSTM might be feasible for experimentation and exploration of sequential image data. However, careful consideration should be given to prevent overfitting and ensure efficient use of computational resources. Further experimentation and tuning may be necessary to optimize the model's performance.
-
 **Classification**
 
 This analysis examines the performance of Long Short-Term Memory (LSTM) networks for image classification based on different flag configurations during preprocessing. The dataset consists of 500 images distributed across various classes.
@@ -389,7 +381,9 @@ The LSTM models are trained for classification using the provided configurations
 - The LSTM models trained with the provided configurations show limited effectiveness in image classification.
 - Further investigation and experimentation with different preprocessing techniques and model architectures may be necessary to improve classification performance.
 
----
+**Conclusion:**
+
+The LSTM-based approach offers a unique way to model temporal dependencies in sequences of images. While LSTM models can potentially capture patterns in sequences, their effectiveness depends on factors such as dataset size, sequence length, and complexity of temporal dependencies. For a small dataset like 3000 images, using an LSTM might be feasible for experimentation and exploration of sequential image data. However, careful consideration should be given to prevent overfitting and ensure efficient use of computational resources. Further experimentation and tuning may be necessary to optimize the model's performance.
 
 ## Random Forest
 
