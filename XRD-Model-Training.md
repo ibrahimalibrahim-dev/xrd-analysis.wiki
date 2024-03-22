@@ -2,6 +2,8 @@
 
 This wiki provides a comprehensive analysis and overview of the database, offering insights that facilitate a deeper understanding. It is important to emphasize that the analysis presented herein pertains solely to the 500 labeled images.
 
+- **Segmented Analysis:** Unlike previous approaches, this analysis is divided into six classes, allowing for a more detailed exploration and understanding of the data.
+
 **Pixel Distribution Analysis:**
 
 The initial section of the analysis focuses on calculating the pixel distribution across each class within the specified range. Utilizing this data, visual representations are generated using Matplotlib to identify any discernible patterns.
@@ -45,10 +47,21 @@ This analysis is designed to analyze images by extracting and visualizing pixel 
 
 The script generates a plot showing the pixel value distribution across classes.
 
+Upon examination of the x-axis of the first graph when neither natural log nor calibration is applied, it is evident that the images are represented as signed integers, as no hyperparameters were applied. However, it is noteworthy how the presence of outliers in both dimensions is exerting significant influence on the graph, resulting in its distortion through stretch. This necessitates a thorough investigation into implementing appropriate outlier filtering techniques to ensure the generation of an accurate graph representation.
 
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/2deac730-6fa1-4cdc-b3d7-36f52f797175" alt="Image 5" width="80%">
+</div>
+
+The subsequent visualization demonstrates the effects of applying natural logarithm and interpolation techniques to handle invalid pixels. In contrast to the preceding graph, discernible patterns emerge for each class, illustrating the pixel distribution more prominently. To enhance clarity in observing the distribution, normalization could be beneficial. However, it's noteworthy that while outliers along the x-axis are minimal, they are still present. Further investigation may be warranted to address these outliers effectively.
+
+<div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f296b286-7cfb-45fe-96ba-1d468de0d311" alt="Image 5" width="90%">
+</div>
+
+In terms of manual calibration, the observed patterns exhibit distinct and discernible features, as anticipated. Notably, these patterns appear to be confined within the 8-bit range, implying normalization to a scale of 255.
+
+<div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/07c34686-acbf-4903-a0a9-d0adcfe04e7a" alt="Image 5" width="80%">
 </div>
 
