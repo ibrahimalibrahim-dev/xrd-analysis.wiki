@@ -37,13 +37,13 @@ Despite its efficacy, it's worth noting that this automatic preprocessing method
 
 This analysis is designed to analyze images by extracting and visualizing pixel value distributions across different classes. It preprocesses image data from a CSV file, applies interpolation when necessary, and calculates pixel value distributions for each class. Finally, it visualizes these distributions using Matplotlib.
 
-### Description
+**Description**
 
 - **Loading Data**: The script loads image data from a CSV file and preprocesses it. Interpolation is applied only when the `INTERPOLATION_FLAG` is set to `True`, handling NaN and infinite values.
 - **Processing**: It iterates over each class, calculating pixel value distributions for a limited number of samples and aggregating the statistics.
 - **Visualization**: Finally, it visualizes the pixel value distribution across classes using Matplotlib.
 
-### Output
+**Output**
 
 The script generates a plot showing the pixel value distribution across classes.
 
@@ -139,7 +139,7 @@ Given the simplicity of the pipeline and the lightweight nature of Gaussian Naiv
 
 ## CNN
 
-### Justification for CNN Architecture
+**Justification for CNN Architecture**
 
 - **Convolutional Layers (Conv2D)**:
   - Convolutional layers extract features from input images through learnable filters.
@@ -165,7 +165,7 @@ Given the simplicity of the pipeline and the lightweight nature of Gaussian Naiv
 
 This architecture balances complexity and performance, making it suitable for image classification tasks. Components like ReLU activation, dropout regularization, and softmax output contribute to stability, robustness, and interpretability, respectively.
 
-### Analysis of CNN Classification Results with Different Flags Enabled
+**Analysis of CNN Classification Results with Different Flags Enabled**
 
 Based on the accuracy and classification reports of three different runs of the CNN classification with different flags enabled, let's analyze and deduce conclusions:
 
@@ -391,40 +391,39 @@ The LSTM-based approach offers a unique way to model temporal dependencies in se
 
 4. **Model Evaluation**: After training, the model is used to make predictions on the test set. Performance metrics such as accuracy and a classification report including precision, recall, and F1-score are printed to evaluate the model's performance.
 
-### Parameters
+**Parameters**
 - `INTERPOLATION_FLAG`: If set to `True`, enables interpolation for resizing images.
 - `CORRECTED_FLAG`: If set to `True`, applies contrast correction to images.
 - `DOWNSAMPLE_FLAG`: If set to `True`, downsamples images.
 - `dsfactor`: Downsampling factor for resizing images.
 - `n_estimators`: Number of decision trees in the Random Forest classifier.
 
-### Pros
+**Pros**
 - **Scalability**: Random Forest classifiers are known for their scalability and ability to handle large datasets, making them suitable for training on a large number of images.
 - **Ensemble Learning**: By combining multiple decision trees, Random Forest models can reduce overfitting and improve generalization performance.
 - **Feature Importance**: Random Forest models provide information about feature importance, helping identify which features (or pixels in this case) contribute most to the classification decision.
 - **Robustness to Noise**: Random Forest classifiers are robust to noisy data and outliers, making them suitable for real-world datasets with imperfect data.
 
-### Cons
+**Cons**
 - **Lack of Interpretability**: While Random Forest models offer feature importance scores, they lack the interpretability of simpler models like logistic regression.
 - **Memory and Computational Resources**: Training Random Forest models with a large number of trees and features can be computationally expensive and memory-intensive.
 - **Potential Overfitting**: Although ensemble learning helps reduce overfitting, Random Forest models can still overfit if the number of trees is too high relative to the dataset size or if hyperparameters are not properly tuned.
 
 
-### Conclusion
+**Conclusion**
 - The Random Forest classifier performed well in classifying diffraction pattern images, especially when contrast correction was applied during preprocessing.
 - Contrast correction significantly improved the model's accuracy, suggesting that proper preprocessing techniques are crucial for effective image classification.
 - The downsampling and interpolation flags did not have a substantial impact on the model's performance in this context.
 - Further optimizations and exploration of different preprocessing techniques could potentially enhance the model's performance, especially in classifying challenging classes like powdered crystals and spotty amorphous nanocrystalline structures.
 
 
-Reference 9:
-
+## SVM
 
 **Model Training**: The dataset is split into training and testing sets using `train_test_split` from scikit-learn. An SVM classifier with a linear kernel and regularization parameter `C=1` is initialized and trained on the standardized training data.
 
 5. **Model Evaluation**: After training, the model is used to make predictions on the test set. The script computes the accuracy of the model and generates a classification report containing precision, recall, F1-score, and support for each class.
 
-### Parameters
+**Parameters**
 - `INTERPOLATION_FLAG`: If set to `True`, enables interpolation for resizing images.
 - `CORRECTED_FLAG`: If set to `True`, applies contrast correction to images.
 - `DOWNSAMPLE_FLAG`: If set to `True`, downsamples images.
@@ -432,26 +431,20 @@ Reference 9:
 - `kernel`: Specifies the kernel type used in the SVM algorithm. Options include 'linear', 'poly', 'rbf', 'sigmoid', etc.
 - `C`: Regularization parameter. A smaller value of `C` specifies stronger regularization.
 
-### Pros
+**Pros**
 - **Effective in High-Dimensional Spaces**: SVMs are effective in high-dimensional spaces, making them suitable for image classification tasks where the number of features (pixels) is large.
 - **Versatility**: SVMs can be adapted to different classification problems by choosing appropriate kernels and tuning hyperparameters.
 - **Regularization**: SVMs provide regularization through the `C` parameter, helping prevent overfitting.
 
-### Cons
+**Cons**
 - **Sensitivity to Parameters**: SVM performance can be sensitive to the choice of parameters such as the kernel type and `C` value, requiring careful tuning.
 - **Memory and Computational Resources**: Training SVMs with large datasets can be computationally expensive and memory-intensive.
 - **Limited Interpretability**: SVMs provide little insight into the underlying decision-making process, making them less interpretable compared to simpler models like logistic regression.
-
-### Conclusion
-This script provides a basic implementation of using an SVM classifier for image classification tasks. While SVMs offer versatility, effectiveness in high-dimensional spaces, and regularization, users should carefully tune parameters and consider computational resources. Experimentation with different kernels and hyperparameters may be necessary to achieve optimal performance on specific datasets.
 
 - **Observations**:
   - Accuracy decreases slightly compared to the previous configurations, indicating that interpolation preprocessing may not be as effective as contrast correction.
   - Precision, recall, and F1-score metrics for most classes are still relatively high.
   - The "powdered_crystal" and "spotty_amorphous_nanocrystalline" classes show slightly lower precision and recall compared to the previous configurations.
 
-
-
-
-
-
+**Conclusion**
+This script provides a basic implementation of using an SVM classifier for image classification tasks. While SVMs offer versatility, effectiveness in high-dimensional spaces, and regularization, users should carefully tune parameters and consider computational resources. Experimentation with different kernels and hyperparameters may be necessary to achieve optimal performance on specific datasets.
