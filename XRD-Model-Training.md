@@ -94,41 +94,6 @@ Overall, the most meaningful statistical parameters between the two analyses are
 
 ## Gaussian Naive Bayes
 
-### Justification of Architecture and Parameters of 
-
-- **Gaussian Naive Bayes Model:**
-  - Chosen for its simplicity and efficiency, especially for smaller datasets.
-  - Assumes features follow a Gaussian distribution, suitable for basic feature representation in images.
-  - Quick to train and suitable for initial experimentation.
-
-- **Preprocessing Options:**
-  - Interpolation, contrast correction, and downsampling are common techniques.
-  - Interpolation handles missing or infinite values.
-  - Contrast correction adjusts contrast to potentially enhance features.
-  - Downsampling reduces complexity while retaining essential information.
-
-- **Training/Test Split:**
-  - 80-20 split balances training and testing data.
-
-**Suitability for Image Classification with 3000 Images:**
-
-- **Pros:**
-  - Simple pipeline suitable for smaller datasets.
-  - Gaussian Naive Bayes is lightweight and fast.
-  - Basic preprocessing enhances feature representation.
-  - Provides classification report and accuracy score.
-
-- **Cons:**
-  - Naive Bayes assumes feature independence.
-  - Downsampling may lose information.
-  - May not capture complex relationships in image data.
-
-**Conclusion:**
-
-The script offers a simple starting point for image classification with 3000 images. However, for tasks needing complex feature extraction, CNNs are recommended.
-
----
-
 **Justification of Architecture and Parameters:**
 
 - **Gaussian Naive Bayes Model:**
@@ -159,12 +124,6 @@ The script offers a simple starting point for image classification with 3000 ima
   - Downsampling might lead to loss of information, potentially affecting classification accuracy.
   - Gaussian Naive Bayes may not capture complex relationships in image data as effectively as more advanced models like CNNs (Convolutional Neural Networks).
 
-**Conclusion:**
-
-Given the simplicity of the pipeline and the lightweight nature of Gaussian Naive Bayes, this script can serve as a good starting point for initial experimentation with image classification tasks using 3000 images. However, for tasks requiring more complex feature extraction and modeling, especially where spatial relationships are crucial, more advanced techniques like deep learning with CNNs would be recommended.
-
----
-
 **Image Classification Analysis**
 
 Each configuration was tested on a dataset consisting of 500 images, with classification reports and accuracy scores generated for evaluation.
@@ -174,7 +133,11 @@ Each configuration was tested on a dataset consisting of 500 images, with classi
 - Interpolation does not significantly improve or degrade model performance compared to downsampling alone.
 - Further experimentation with other preprocessing techniques or model architectures may be warranted to improve performance, especially for challenging categories.
 
----
+**Conclusion:**
+
+Given the simplicity of the pipeline and the lightweight nature of Gaussian Naive Bayes, this script can serve as a good starting point for initial experimentation with image classification tasks using 3000 images. However, for tasks requiring more complex feature extraction and modeling, especially where spatial relationships are crucial, more advanced techniques like deep learning with CNNs would be recommended.
+
+## CNN model
 
 ### Justification for CNN Architecture
 
