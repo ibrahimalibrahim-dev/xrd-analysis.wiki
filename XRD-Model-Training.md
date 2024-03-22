@@ -179,11 +179,11 @@ Based on the accuracy and classification reports of three different runs of the 
 - The "Single_crystal" and "other" classes consistently perform poorly across all runs, indicating potential issues with the training data or the model's ability to generalize to these classes.
 
 
----
+## Decision Tree Model
 
 **Justification of Architecture and Parameters:**
 
-- **Decision Tree Classifier:**
+- **Classifier:**
   - Decision trees are capable of capturing complex relationships between features and target variables.
   - They are interpretable and do not require extensive preprocessing.
   - They can handle both numerical and categorical data, making them suitable for image classification tasks.
@@ -207,10 +207,6 @@ Based on the accuracy and classification reports of three different runs of the 
   - The script lacks data augmentation techniques, which could help improve model generalization.
   - It might not fully exploit the spatial relationships inherent in image data.
 
-**Conclusion:**
-
-This script offers a straightforward approach to image classification using decision trees. While decision trees are capable of capturing complex relationships, they may not be the most suitable choice for image classification tasks, especially with high-dimensional data like images. However, for smaller datasets like 3000 images, decision trees can serve as a reasonable starting point for experimentation and initial model exploration. To improve performance, incorporating techniques such as data augmentation and utilizing more advanced models like CNNs could be beneficial.
-
 **Results Overview**
 
 Three different configurations were tested by toggling different flags during image preprocessing:
@@ -226,11 +222,15 @@ Each configuration was tested on a dataset consisting of 500 images, with classi
 - Downsampling and interpolation provide competitive performance, especially considering their simplicity.
 - Further experimentation with hyperparameters or ensemble methods may yield even better performance, especially for challenging classes.
 
----
+**Conclusion:**
+
+This script offers a straightforward approach to image classification using decision trees. While decision trees are capable of capturing complex relationships, they may not be the most suitable choice for image classification tasks, especially with high-dimensional data like images. However, for smaller datasets like 3000 images, decision trees can serve as a reasonable starting point for experimentation and initial model exploration. To improve performance, incorporating techniques such as data augmentation and utilizing more advanced models like CNNs could be beneficial.
+
+## DNN Model
 
 **Justification of Architecture and Parameters:**
 
-- **Deep Neural Network:**
+- **Model:**
   - Deep neural networks are powerful models capable of learning complex patterns in data, making them suitable for image classification tasks.
   - The chosen architecture includes multiple dense layers, which allows the model to learn hierarchical representations of the input data.
   - ReLU activation functions are used to introduce non-linearity and aid in learning complex relationships within the data.
@@ -255,14 +255,16 @@ Each configuration was tested on a dataset consisting of 500 images, with classi
   - The chosen architecture might be too complex for the given dataset size and could lead to overfitting.
   - Training deep neural networks can be computationally intensive and may require significant computational resources.
 
+**Overall Insights on classification**
+- Downsampling alone appears to be the most effective preprocessing technique for this dataset, leading to the highest accuracy among the three configurations.
+- Additional preprocessing steps like contrast correction and interpolation do not necessarily improve model performance and may even degrade it in some cases.
+- Careful selection and evaluation of preprocessing techniques are crucial for optimizing model performance in image classification tasks.
+
 **Conclusion:**
 
 This script presents a powerful approach to image classification using deep neural networks. While deep neural networks have the potential to achieve high accuracy, especially on image data, caution must be exercised due to the limited size of the dataset (3000 images). To mitigate overfitting, techniques such as data augmentation, regularization, and transfer learning could be explored. Additionally, experimenting with different architectures and hyperparameters may help optimize the model's performance.
 
-### Overall Insights on classification
-- Downsampling alone appears to be the most effective preprocessing technique for this dataset, leading to the highest accuracy among the three configurations.
-- Additional preprocessing steps like contrast correction and interpolation do not necessarily improve model performance and may even degrade it in some cases.
-- Careful selection and evaluation of preprocessing techniques are crucial for optimizing model performance in image classification tasks.
+
 
 ---
 
