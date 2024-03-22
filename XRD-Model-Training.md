@@ -53,6 +53,34 @@ The script generates a plot showing the pixel value distribution across classes.
 
 ---
 
+
+Certainly, here's a more concise version:
+
+1. **Mean Intensity**:
+   - Ranges from 196.91 to 2917.09.
+
+2. **Standard Deviation**:
+   - Varied widely, from 229.94 to 46855.09.
+
+3. **Skewness and Kurtosis**:
+   - Showed diverse distributions.
+
+4. **Entropy**:
+   - Ranged between 0.36 and 2.46.
+
+5. **Contrast**:
+   - Ranged from -8.85 to 1.13.
+
+6. **Median and Quartiles**:
+   - Indicated varying central tendencies and spread.
+
+7. **Sample Count**:
+   - Varies; important for result reliability.
+
+In summary, the analysis reveals diverse characteristics in intensity distributions across the dataset, warranting further investigation for comprehensive understanding.
+
+---
+
 The following showcases model accuracy results
 
 ### Justification of Architecture and Parameters of 
