@@ -22,7 +22,7 @@ For an in-depth analysis, refer to [XRD-Model-Training](https://github.com/EngrI
 
 To efficiently analyze large XRD databases, the methodology is divided into four main components: Navigation, Algorithm, Visualization, and Classification-Tool.
 
-### 1. Navigation:
+**1. Navigation:**
 
 Unlike smaller datasets that can be uploaded to online platforms for analysis, large databases (>40 GB) necessitate local execution for performance enhancement. Navigation through the dataset involves filtering files based on specific parameters like format and readability. The script sequentially retrieves paths, verifying their suitability by checking for file format (TIF or TIFF), readability, and meaningfulness. The filtered paths are then stored in a dataframe along with default parameters, ensuring accessibility for subsequent analysis. Here is a table summarizing elemental database parameter: 
 
@@ -55,7 +55,7 @@ Consequently, algorithms may fail in computing images of such magnitude. For tha
 
 The right images are capped at 255  where larger values are brought down to 255 and vice versa for values lower than 0. In contrast, the left images loop around the 8bit range (i.e., 0 to 255). Since capping the images would allude to information loss, the rest of this analysis uses 8bit wrap to contain all values just for the sake of understanding the database.
 
-### 2. Algorithm
+**2. Algorithm**
 
 As the XRD database lacks sufficient labels and calibration, understanding its data distribution is crucial. Featurization algorithms (e.g., ORB, SURF, SIFT) are applied across the dataframe to identify similar XRD patterns and form classes. Image down-sampling is employed for feature extraction, with the option to specify the down-sampling magnitude. 
 
@@ -71,7 +71,7 @@ It should be noted that the same is done with Image i so that the similarity per
 
 Given the computational expense of comparing large databases, the script incorporates thread optimization to enhance performance. An expression generator initiates threads to compute similarities between images concurrently, ensuring deadlock-free execution. Race conditions are addressed to prevent data corruption, with paths inserted for verification. Thread pooling is not feasible due to the nature of thread management in this scenario.
 
-### 3. Visualization
+**3. Visualization**
 
 Visualization is crucial for understanding the dataset. Heatmap plots aid in visual inspection, with options for uniform sampling to maintain data integrity. Mouse-click retrieval facilitates image comparison and analysis.
 
@@ -81,7 +81,7 @@ Visualization is crucial for understanding the dataset. Heatmap plots aid in vis
 
 This methodology ensures efficient navigation, accurate classification, optimized thread usage, and insightful visualization of XRD datasets.
 
-### 4. Classification Tool
+**4. Classification Tool**
 
 To address the limitations of existing labeling tools for XRD classification, a custom labeling script is developed. Current tools, both commercial and open-source, lack the necessary functionalities for XRD classification, necessitating the creation of a tailored solution. 
 
