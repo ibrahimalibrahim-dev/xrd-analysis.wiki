@@ -49,7 +49,9 @@ The script generates a plot showing the pixel value distribution across classes.
 <div align="center">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/f296b286-7cfb-45fe-96ba-1d468de0d311" alt="Image 5" width="80%">
   <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/2deac730-6fa1-4cdc-b3d7-36f52f797175" alt="Image 5" width="80%">
+  <img src="https://github.com/EngrIbrahimAdnan/xrd-analysis/assets/123921774/07c34686-acbf-4903-a0a9-d0adcfe04e7a" alt="Image 5" width="80%">
 </div>
+
 
 ---
 
